@@ -1,0 +1,75 @@
+@model ModelPelnejListyGlosow
+@{
+    ViewData["Tytul"] = "Pełna lista głosów – " + Model.TytulAnkiety;
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Lista" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <div>
+        <h2 class="fw-bold mb-0">
+            <i class="bi bi-clipboard-data me-2 text-primary"></i>Pełna lista głosów
+        </h2>
+        <p class="text-muted small mb-0">@Model.TytulAnkiety &middot; widok dostępny wyłącznie dla roli Ankieter</p>
+    </div>
+</div>
+
+<div class="d-flex gap-2 mb-3">
+    <a asp-action="Wyniki" asp-route-id="@Model.AnkietaId" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-bar-chart me-1"></i>Zobacz zagregowane wyniki
+    </a>
+</div>
+
+@if (!Model.Glosy.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>Nikt jeszcze nie oddał głosu w tej ankiecie.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light fw-semibold">
+            <i class="bi bi-list-ol me-2 text-primary"></i>Głosy (@Model.Glosy.Count)
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">#</th>
+                            <th>Respondent</th>
+                            <th>Email</th>
+                            <th>Wybrana opcja</th>
+                            <th class="text-end pe-4">Data i godzina</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Glosy.Count; i++)
+                        {
+                            var wiersz = Model.Glosy[i];
+                            <tr>
+                                <td class="ps-4 text-muted">@(i + 1)</td>
+                                <td class="fw-medium">@wiersz.ImieNazwisko</td>
+                                <td class="text-muted">@wiersz.Email</td>
+                                <td>
+                                    <span class="badge bg-primary bg-opacity-75">@wiersz.WybranaOpcja</span>
+                                </td>
+                                <td class="text-end pe-4 text-muted">
+                                    @wiersz.DataGlosowania.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="mt-3">
+    <a asp-action="Lista" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Wróć do listy
+    </a>
+</div>

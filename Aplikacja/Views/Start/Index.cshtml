@@ -1,0 +1,105 @@
+@inject SignInManager<Uzytkownik> MenedzerSesji
+@{
+    ViewData["Tytul"] = "Strona główna";
+}
+
+<div class="hero-sekcja text-center py-5 mb-4">
+    <i class="bi bi-bar-chart-fill text-primary" style="font-size:3.5rem;"></i>
+    <h1 class="display-5 fw-bold mt-3">Ankiety Webowe</h1>
+    <p class="lead text-muted mx-auto" style="max-width:600px;">
+        Twórz ankiety, zbieraj odpowiedzi i oglądaj wyniki w czasie rzeczywistym.
+    </p>
+    @if (!MenedzerSesji.IsSignedIn(User))
+    {
+        <div class="mt-4 d-flex justify-content-center gap-3">
+            <a asp-controller="Konto" asp-action="Logowanie" class="btn btn-primary btn-lg">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Zaloguj się
+            </a>
+            <a asp-controller="Konto" asp-action="Rejestracja" class="btn btn-outline-primary btn-lg">
+                Zarejestruj się
+            </a>
+        </div>
+    }
+    else
+    {
+        <a asp-controller="Ankiety" asp-action="Lista" class="btn btn-primary btn-lg mt-4">
+            <i class="bi bi-list-ul me-2"></i>Przejdź do ankiet
+        </a>
+    }
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm karta-funkcji">
+            <div class="card-body text-center p-4">
+                <div class="ikona-funkcji bg-primary bg-opacity-10 rounded-circle mx-auto mb-3">
+                    <i class="bi bi-pencil-square text-primary fs-3"></i>
+                </div>
+                <h5 class="fw-semibold">Tworzenie ankiet</h5>
+                <p class="text-muted small">
+                    Ankieterzy tworzą ankiety z dowolną liczbą opcji odpowiedzi.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm karta-funkcji">
+            <div class="card-body text-center p-4">
+                <div class="ikona-funkcji bg-success bg-opacity-10 rounded-circle mx-auto mb-3">
+                    <i class="bi bi-check2-circle text-success fs-3"></i>
+                </div>
+                <h5 class="fw-semibold">Głosowanie</h5>
+                <p class="text-muted small">
+                    Respondenci oddają jeden głos na ankietę. System blokuje wielokrotne głosowanie.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm karta-funkcji">
+            <div class="card-body text-center p-4">
+                <div class="ikona-funkcji bg-warning bg-opacity-10 rounded-circle mx-auto mb-3">
+                    <i class="bi bi-graph-up text-warning fs-3"></i>
+                </div>
+                <h5 class="fw-semibold">Wyniki na wykresach</h5>
+                <p class="text-muted small">
+                    Po głosowaniu wyniki są wyświetlane jako wykres słupkowy i kołowy.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-light fw-semibold">
+        <i class="bi bi-key me-2"></i>Konta demonstracyjne
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="p-3 rounded border border-primary border-opacity-25 bg-primary bg-opacity-5">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge bg-primary me-2">Ankieter</span>
+                        <strong>Jan Kowalski</strong>
+                    </div>
+                    <div class="small text-muted">
+                        <div><i class="bi bi-envelope me-1"></i>ankieter&#64;demo.pl</div>
+                        <div><i class="bi bi-lock me-1"></i>Haslo123</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 rounded border border-success border-opacity-25 bg-success bg-opacity-5">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge bg-success me-2">Respondent</span>
+                        <strong>Anna Nowak</strong>
+                    </div>
+                    <div class="small text-muted">
+                        <div><i class="bi bi-envelope me-1"></i>respondent&#64;demo.pl</div>
+                        <div><i class="bi bi-lock me-1"></i>Haslo123</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

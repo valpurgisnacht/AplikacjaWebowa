@@ -1,0 +1,113 @@
+@model IEnumerable<Ankieta>
+@{
+    ViewData["Tytul"] = "Lista ankiet";
+    var zaglosowaneId = (List<int>)ViewBag.ZaglosowaneId;
+    var idUzytkownika = (string)ViewBag.IdUzytkownika;
+    bool jestAnkieterem = User.IsInRole("Ankieter");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">
+            <i class="bi bi-list-ul me-2 text-primary"></i>Ankiety
+        </h2>
+        <p class="text-muted small mb-0">@Model.Count() ankiet dostępnych</p>
+    </div>
+    @if (jestAnkieterem)
+    {
+        <a asp-action="Utworz" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>Nowa ankieta
+        </a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-inbox fs-1 d-block mb-3 opacity-25"></i>
+        <p>Brak ankiet. @(jestAnkieterem ? "Utwórz pierwszą!" : "Poczekaj, aż ankieter doda ankietę.")</p>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var ankieta in Model)
+        {
+            bool zaglosowal     = zaglosowaneId.Contains(ankieta.Id);
+            int  lacznaLiczba   = ankieta.Opcje.Sum(o => o.Glosy.Count);
+            bool jestWlascicielem = ankieta.TworzycielId == idUzytkownika;
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0 karta-ankiety">
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title fw-semibold mb-0">@ankieta.Tytul</h5>
+                            @if (zaglosowal)
+                            {
+                                <span class="badge bg-success ms-2 flex-shrink-0">
+                                    <i class="bi bi-check2"></i> Zagłosowano
+                                </span>
+                            }
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(ankieta.Opis))
+                        {
+                            <p class="card-text text-muted small mb-3">@ankieta.Opis</p>
+                        }
+
+                        <div class="d-flex gap-3 text-muted small mb-3">
+                            <span><i class="bi bi-list-check me-1"></i>@ankieta.Opcje.Count opcji</span>
+                            <span><i class="bi bi-people me-1"></i>@lacznaLiczba głosów</span>
+                        </div>
+                        <div class="text-muted small mb-3">
+                            <i class="bi bi-person me-1"></i>@(ankieta.Tworzyciel?.ImieNazwisko ?? "Ankieter")
+                            &nbsp;·&nbsp;
+                            <i class="bi bi-calendar3 me-1"></i>@ankieta.DataUtworzenia.ToLocalTime().ToString("dd.MM.yyyy")
+                        </div>
+
+                        <div class="mt-auto d-flex gap-2 flex-wrap">
+                            @if (!jestAnkieterem && !zaglosowal)
+                            {
+                                <a asp-action="Glosuj" asp-route-id="@ankieta.Id" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-hand-index me-1"></i>Głosuj
+                                </a>
+                            }
+                            <a asp-action="Wyniki" asp-route-id="@ankieta.Id" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-bar-chart me-1"></i>Wyniki
+                            </a>
+                            @if (jestAnkieterem)
+                            {
+                                <a asp-action="Glosy" asp-route-id="@ankieta.Id" class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-clipboard-data me-1"></i>Pełna lista głosów
+                                </a>
+                            }
+                            @if (jestAnkieterem && jestWlascicielem)
+                            {
+                                <form asp-action="Usun" asp-route-id="@ankieta.Id" method="post"
+                                      class="formularz-usuwania" data-tytul="@ankieta.Tytul">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-trash me-1"></i>Usuń
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Skrypty {
+<script>
+document.querySelectorAll('.formularz-usuwania').forEach(function (formularz) {
+    formularz.addEventListener('submit', function (e) {
+        var tytul = formularz.dataset.tytul || '';
+        if (!confirm('Usunąć ankietę „' + tytul + '”?')) {
+            e.preventDefault();
+        }
+    });
+});
+</script>
+}

@@ -1,0 +1,72 @@
+:root {
+    --bs-primary:     #2C5F8A;
+    --bs-primary-rgb: 44, 95, 138;
+    --kolor-fuksja:   #E91E8C;
+    --kolor-granat:   #1B2A6B;
+    --kolor-morski:   #0077A8;
+    --kolor-turkus:   #00BCD4;
+}
+
+body {
+    background-color: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+.bg-primary  { background-color: var(--bs-primary) !important; }
+.text-primary { color: var(--bs-primary) !important; }
+.btn-primary  { background-color: var(--bs-primary); border-color: var(--bs-primary); }
+.btn-primary:hover { background-color: #1a3a5c; border-color: #1a3a5c; }
+.btn-outline-primary { color: var(--bs-primary); border-color: var(--bs-primary); }
+.btn-outline-primary:hover { background-color: var(--bs-primary); border-color: var(--bs-primary); }
+
+.navbar { background-color: var(--bs-primary) !important; }
+
+.card { border-radius: .75rem; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+
+.karta-ankiety { transition: transform .15s ease, box-shadow .15s ease; }
+.karta-ankiety:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+
+.karta-funkcji { border-radius: .75rem; }
+
+.ikona-funkcji {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-sekcja {
+    background: linear-gradient(135deg, #eef3f8 0%, #f5f7fa 100%);
+    border-radius: 1rem;
+    padding: 3rem 1rem;
+}
+
+.element-opcji {
+    cursor: pointer;
+    transition: background-color .12s, border-color .12s;
+    user-select: none;
+}
+
+.element-opcji:hover {
+    background-color: rgba(44, 95, 138, .06);
+    border-color: var(--bs-primary) !important;
+}
+
+.opcja-wybrana {
+    background-color: rgba(44, 95, 138, .1) !important;
+    border-color: var(--bs-primary) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 .2rem rgba(44, 95, 138, .2);
+}
+
+.table th { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+
+footer { font-size: .8rem; }

@@ -1,0 +1,127 @@
+@model ModelTworzenia
+@{
+    ViewData["Tytul"] = "Nowa ankieta";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="d-flex align-items-center mb-4">
+            <a asp-action="Lista" class="btn btn-outline-secondary btn-sm me-3">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <div>
+                <h2 class="fw-bold mb-0">
+                    <i class="bi bi-plus-circle me-2 text-primary"></i>Nowa ankieta
+                </h2>
+                <p class="text-muted small mb-0">Dodaj tytuł i co najmniej 2 opcje odpowiedzi</p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <form asp-action="Utworz" method="post" id="formularzAnkiety">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Tytul" class="form-label fw-semibold"></label>
+                        <input asp-for="Tytul" class="form-control" placeholder="np. Ulubiony język programowania" />
+                        <span asp-validation-for="Tytul" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Opis" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Opis" class="form-control" rows="2" placeholder="Opcjonalny opis ankiety…"></textarea>
+                        <span asp-validation-for="Opis" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Opcje odpowiedzi
+                            <span class="badge bg-secondary ms-1" id="licznikOpcji">2</span>
+                        </label>
+                        <span asp-validation-for="Opcje" class="text-danger small d-block mb-2"></span>
+
+                        <div id="listaOpcji">
+                            @for (int i = 0; i < Model.Opcje.Count; i++)
+                            {
+                                <div class="input-group mb-2 wiersz-opcji">
+                                    <span class="input-group-text text-muted small numer-opcji">@(i+1)</span>
+                                    <input type="text" name="Opcje[@i]" value="@Model.Opcje[i]"
+                                           class="form-control" placeholder="Treść opcji…" />
+                                    <button type="button" class="btn btn-outline-danger btn-usun-opcje" title="Usuń opcję">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+                            }
+                        </div>
+
+                        <button type="button" id="btnDodajOpcje" class="btn btn-outline-primary btn-sm mt-1">
+                            <i class="bi bi-plus me-1"></i>Dodaj opcję
+                        </button>
+                        <div class="form-text">Minimum 2 opcje są wymagane.</div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-2"></i>Zapisz ankietę
+                        </button>
+                        <a asp-action="Lista" class="btn btn-outline-secondary">Anuluj</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Skrypty {
+<script>
+(function () {
+    const lista        = document.getElementById('listaOpcji');
+    const btnDodaj     = document.getElementById('btnDodajOpcje');
+    const licznikBadge = document.getElementById('licznikOpcji');
+
+    function przenumeruj() {
+        const wiersze = lista.querySelectorAll('.wiersz-opcji');
+        wiersze.forEach((wiersz, i) => {
+            wiersz.querySelector('input').name = `Opcje[${i}]`;
+            wiersz.querySelector('.numer-opcji').textContent = i + 1;
+        });
+        licznikBadge.textContent = wiersze.length;
+        wiersze.forEach(wiersz => {
+            wiersz.querySelector('.btn-usun-opcje').disabled = wiersze.length <= 2;
+        });
+    }
+
+    btnDodaj.addEventListener('click', function () {
+        const idx = lista.querySelectorAll('.wiersz-opcji').length;
+        const div = document.createElement('div');
+        div.className = 'input-group mb-2 wiersz-opcji';
+        div.innerHTML = `
+            <span class="input-group-text text-muted small numer-opcji">${idx + 1}</span>
+            <input type="text" name="Opcje[${idx}]" class="form-control" placeholder="Treść opcji…" />
+            <button type="button" class="btn btn-outline-danger btn-usun-opcje" title="Usuń opcję">
+                <i class="bi bi-x"></i>
+            </button>`;
+        lista.appendChild(div);
+        div.querySelector('input').focus();
+        div.querySelector('.btn-usun-opcje').addEventListener('click', usunOpcje);
+        przenumeruj();
+    });
+
+    function usunOpcje() {
+        this.closest('.wiersz-opcji').remove();
+        przenumeruj();
+    }
+
+    lista.querySelectorAll('.btn-usun-opcje').forEach(btn => {
+        btn.addEventListener('click', usunOpcje);
+    });
+
+    przenumeruj();
+})();
+</script>
+}

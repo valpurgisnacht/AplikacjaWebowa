@@ -1,0 +1,74 @@
+@model ModelGlosowania
+@{
+    ViewData["Tytul"] = "Głosowanie";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="d-flex align-items-center mb-4">
+            <a asp-action="Lista" class="btn btn-outline-secondary btn-sm me-3">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <div>
+                <h2 class="fw-bold mb-0">
+                    <i class="bi bi-hand-index me-2 text-primary"></i>Oddaj głos
+                </h2>
+                <p class="text-muted small mb-0">Możesz wybrać tylko jedną opcję</p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <h4 class="fw-bold">@Model.TytulAnkiety</h4>
+                    @if (!string.IsNullOrEmpty(Model.OpisAnkiety))
+                    {
+                        <p class="text-muted">@Model.OpisAnkiety</p>
+                    }
+                    <span class="badge bg-warning text-dark">
+                        <i class="bi bi-exclamation-triangle me-1"></i>
+                        Możesz głosować tylko raz!
+                    </span>
+                </div>
+
+                <form asp-action="Glosuj" asp-route-id="@Model.AnkietaId" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="AnkietaId" />
+                    <input type="hidden" asp-for="TytulAnkiety" />
+                    <input type="hidden" asp-for="OpisAnkiety" />
+
+                    <span asp-validation-for="WybranaOpcjaId" class="text-danger small d-block mb-3"></span>
+
+                    <div class="lista-opcji mb-4">
+                        @foreach (var opcja in Model.Opcje)
+                        {
+                            <label class="element-opcji d-flex align-items-center p-3 rounded mb-2 border">
+                                <input type="radio" name="WybranaOpcjaId" value="@opcja.Id"
+                                       class="form-check-input me-3 mt-0 flex-shrink-0" />
+                                <span class="fw-medium">@opcja.Tresc</span>
+                            </label>
+                        }
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-2"></i>Zatwierdź głos
+                        </button>
+                        <a asp-action="Lista" class="btn btn-outline-secondary">Anuluj</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Skrypty {
+<script>
+document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', function () {
+        document.querySelectorAll('.element-opcji').forEach(el => el.classList.remove('opcja-wybrana'));
+        if (this.checked) this.closest('.element-opcji').classList.add('opcja-wybrana');
+    });
+});
+</script>
+}

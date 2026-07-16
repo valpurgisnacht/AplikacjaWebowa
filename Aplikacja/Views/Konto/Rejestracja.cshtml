@@ -1,0 +1,72 @@
+@model ModelRejestracji
+@{
+    ViewData["Tytul"] = "Rejestracja";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-plus-fill text-primary" style="font-size:2.5rem;"></i>
+                    <h4 class="fw-bold mt-2">Utwórz konto</h4>
+                    <p class="text-muted small">
+                        Nowe konta otrzymują rolę <span class="badge bg-success">Respondent</span>
+                    </p>
+                </div>
+
+                <form asp-action="Rejestracja" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="alert alert-danger small py-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="ImieNazwisko" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input asp-for="ImieNazwisko" class="form-control" placeholder="Jan Kowalski" autocomplete="name" />
+                        </div>
+                        <span asp-validation-for="ImieNazwisko" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input asp-for="Email" class="form-control" placeholder="adres@email.pl" autocomplete="email" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Haslo" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input asp-for="Haslo" class="form-control" placeholder="min. 6 znaków" autocomplete="new-password" />
+                        </div>
+                        <span asp-validation-for="Haslo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="PotwierdzHaslo" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input asp-for="PotwierdzHaslo" class="form-control" placeholder="powtórz hasło" autocomplete="new-password" />
+                        </div>
+                        <span asp-validation-for="PotwierdzHaslo" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-person-check me-2"></i>Zarejestruj się
+                    </button>
+                </form>
+
+                <hr class="my-3" />
+                <p class="text-center text-muted small mb-0">
+                    Masz już konto?
+                    <a asp-controller="Konto" asp-action="Logowanie">Zaloguj się</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+@model ModelLogowania
+@{
+    ViewData["Tytul"] = "Logowanie";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-circle text-primary" style="font-size:2.5rem;"></i>
+                    <h4 class="fw-bold mt-2">Zaloguj się</h4>
+                </div>
+
+                <form asp-action="Logowanie" method="post">
+                    <input type="hidden" name="powrotnyUrl" value="@ViewData["PowrotnyUrl"]" />
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="alert alert-danger small py-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input asp-for="Email" class="form-control" placeholder="adres@email.pl" autocomplete="email" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Haslo" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input asp-for="Haslo" class="form-control" placeholder="••••••" autocomplete="current-password" />
+                        </div>
+                        <span asp-validation-for="Haslo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input asp-for="Zapamietaj" class="form-check-input" />
+                        <label asp-for="Zapamietaj" class="form-check-label"></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Zaloguj się
+                    </button>
+                </form>
+
+                <hr class="my-3" />
+                <p class="text-center text-muted small mb-0">
+                    Nie masz konta?
+                    <a asp-controller="Konto" asp-action="Rejestracja">Zarejestruj się</a>
+                    jako Respondent.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
